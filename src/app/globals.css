@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dmsans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/playfair-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-paper: #f7efe5;
+  --color-ink: #171717;
+  --color-orange: #d65b1c;
+  --color-muted: #625e59;
+  --color-line: #e1d7ca;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: #e9b291;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-enter 700ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .hero-portrait-enter {
+    animation: hero-enter 900ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  [data-reveal] {
+    transition: opacity 650ms cubic-bezier(.2, .7, .2, 1),
+      transform 650ms cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal-delay="1"] { --reveal-delay: 80ms; }
+  [data-reveal-delay="2"] { --reveal-delay: 160ms; }
+  [data-reveal-delay="3"] { --reveal-delay: 240ms; }
+
+  [data-reveal-ready]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  [data-reveal]:focus-within {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

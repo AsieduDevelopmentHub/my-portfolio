@@ -48,7 +48,7 @@ export function Header() {
         </nav>
         <div className="hidden items-center justify-self-end min-[1000px]:flex">
           <a className="text-[12px] font-semibold uppercase hover:text-orange" href="#contact">Contact</a>
-          <span className="ml-4 whitespace-nowrap text-[9px]"><span aria-hidden="true" className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#4baa50]" />Available for opportunities</span>
+          <span className="ml-4 whitespace-nowrap text-[11px]"><span aria-hidden="true" className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#4baa50]" />Available for opportunities</span>
         </div>
       </div>
     </header>
